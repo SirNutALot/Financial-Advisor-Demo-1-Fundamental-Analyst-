@@ -1,5 +1,4 @@
 import os
-
 from langchain_community.document_loaders import PyMuPDFLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_huggingface import HuggingFaceEmbeddings
@@ -48,6 +47,7 @@ def query_llm(prompt):
     response = tokenizer.decode(outputs[0], skip_special_tokens=True)
 
 
+    
     response = response.split("[/INST]")[-1].strip()
 
     return response
